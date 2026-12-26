@@ -1,0 +1,47 @@
+# tripmap trip file: one per trip. Paths are relative to this file. Units: SI. Spelling: British.
+trip:
+  title: Demo Route
+  slug: demo-route
+  kicker: TEAM NAME
+  subtitle: Muscat – Karachi – Delhi – Agra · 3–9 March 2027
+  track_credit: Flightradar24          # who supplied the flight tracks (credited on the map)
+
+places: places.csv                      # id, name, kind (home|visit|airport|town), lat, lon, date_from, date_to, hosts (a;b), side, label
+legs: legs.csv                          # id, seq, mode (air|rail|car|ship), from, to, date, label, track, via (a;b), osm_region, km, approx
+
+maps:
+  overview:
+    extent: auto                        # or [lon0, lon1, lat0, lat1]
+    margin_deg: 2.0
+    worldview: default                  # Natural Earth worldview for borders: default, chn, ind, pak, ...
+    page: {width: 3840, height: 2160, map_left: 100, map_top: 64, map_width: 3640, panel: bottom}
+    labels:                             # geographic labels (cls: country, sea, range, desert, river)
+      - {text: OMAN, lon: 57.5, lat: 21.5, cls: country}
+      - {text: PAKISTAN, lon: 68.5, lat: 27.5, cls: country}
+      - {text: INDIA, lon: 77.5, lat: 24.0, cls: country}
+      - {text: Arabian Sea, lon: 63.5, lat: 22.0, cls: sea}
+      - {text: Indus, lon: 69.6, lat: 26.2, cls: river}
+    towns:
+      - {name: Hyderabad, lon: 68.37, lat: 25.39, side: right}
+      - {name: Jaipur, lon: 75.79, lat: 26.91, side: left}
+    # extend: {ext: [50.0, 60.0, 21.0, 31.0], blend: [57.0, 58.5]}   # video-only painting extension (same latitudes)
+
+cum: {label: Travelled on the ground}  # bottom-bar counter; legs: [ids] to choose; default: every non-air leg
+
+clips:
+  - id: 1-karachi
+    map: overview
+    draw: [{leg: f1, T: 7.0}]
+    camera: {mode: track, follow: f1, start: {at: mct, fx: 0.4, fy: 0.5, s: 3.5}, end: {at: khi, fx: 0.55, fy: 0.5, s: 3.2}, s_mid: 1.5}
+  - id: 2-delhi
+    map: overview
+    draw: [{leg: f2, T: 9.0}]
+    camera: {mode: glide, scale: 2.8, focus: [0.5, 0.5], fill: true}
+  - id: 3-agra
+    map: overview
+    draw: [{leg: c1, T: 6.0}]
+    camera: {mode: glide, scale: 3.0, focus: [0.5, 0.5], fill: true}
+
+video: {width: 3840, height: 2160, fps: 30, hold: 2.2, encoder: auto, crf: 16, workers: auto}
+style:
+  serif: [Michelangelus, Cormorant Garamond]   # first installed face wins; licensed fonts are used where installed, never shipped

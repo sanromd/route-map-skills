@@ -1,0 +1,4 @@
+id,seq,mode,from,to,date,label,track,via,osm_region,km,approx
+f1,1,air,mct,khi,2027-03-03,XX101,tracks/f1.csv,,,,
+f2,2,air,khi,del,2027-03-05,XX202,,,,,
+c1,3,car,del,agr,2027-03-08,,,,,230,true

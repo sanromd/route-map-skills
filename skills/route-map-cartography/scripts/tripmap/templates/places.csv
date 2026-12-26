@@ -1,0 +1,5 @@
+id,name,kind,lat,lon,date_from,date_to,hosts,side,label
+mct,Muscat,home,23.5880,58.3829,,,,left,Home · Muscat
+khi,Karachi,visit,24.8607,67.0011,2027-03-04,2027-03-05,Host A;Host B,right,
+del,Delhi,visit,28.6139,77.2090,2027-03-06,2027-03-07,Host C,left,
+agr,Agra,visit,27.1767,78.0081,2027-03-08,,Host D,right,
